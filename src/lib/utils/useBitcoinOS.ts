@@ -12,23 +12,20 @@ interface BitcoinOSConfig {
 }
 
 export function useBitcoinOS() {
-  const [isInOS, setIsInOS] = useState(false)
+  // Callers mount client-side only (mobile/AppShell.tsx), so window is available.
+  const [isInOS] = useState(() => {
+    if (typeof window === 'undefined') return false
+    try {
+      return window.parent !== window && window.parent.location.href.includes('bitcoin-os')
+    } catch {
+      return window.parent !== window
+    }
+  })
   const [config, setConfig] = useState<BitcoinOSConfig>({})
   const [theme, setTheme] = useState<'light' | 'dark'>('dark')
 
   useEffect(() => {
-    // Check if running inside Bitcoin OS
-    const checkOS = () => {
-      try {
-        return window.parent !== window && window.parent.location.href.includes('bitcoin-os')
-      } catch {
-        return window.parent !== window
-      }
-    }
-
-    setIsInOS(checkOS())
-
-    if (!checkOS()) return
+    if (!isInOS) return
 
     // Handle messages from OS
     const handleMessage = (event: MessageEvent) => {
@@ -60,7 +57,7 @@ export function useBitcoinOS() {
     return () => {
       window.removeEventListener('message', handleMessage)
     }
-  }, [])
+  }, [isInOS])
 
   const sendToOS = useCallback((type: string, data: Record<string, unknown> = {}) => {
     if (!isInOS) return

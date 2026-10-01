@@ -10,16 +10,13 @@ interface DevLayoutProps {
 }
 
 const DevLayout: React.FC<DevLayoutProps> = ({ children }) => {
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  // Only mounted on the client (see mobile/AppShell.tsx), so localStorage is safe here.
+  const [isCollapsed, setIsCollapsed] = useState(
+    () => typeof window !== 'undefined' && localStorage.getItem('devSidebarCollapsed') === 'true'
+  );
   const { isInOS, setTitle } = useBitcoinOS();
 
   useEffect(() => {
-    // Check if sidebar is collapsed from localStorage on mount
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('devSidebarCollapsed');
-      setIsCollapsed(saved === 'true');
-    }
-    
     // Set app title when running in Bitcoin OS
     if (isInOS) {
       setTitle('Bitcoin DNS');

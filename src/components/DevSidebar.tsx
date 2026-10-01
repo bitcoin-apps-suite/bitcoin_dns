@@ -37,16 +37,6 @@ const DevSidebar: React.FC<DevSidebarProps> = ({ onCollapsedChange }) => {
   const pathname = usePathname();
 
   useEffect(() => {
-    // Load collapsed state from localStorage on mount
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('devSidebarCollapsed');
-      if (saved !== null) {
-        setIsCollapsed(saved === 'true');
-      }
-    }
-  }, []);
-
-  useEffect(() => {
     if (typeof window !== 'undefined') {
       localStorage.setItem('devSidebarCollapsed', isCollapsed.toString());
     }
@@ -71,7 +61,7 @@ const DevSidebar: React.FC<DevSidebarProps> = ({ onCollapsedChange }) => {
     subtitle?: string;
   }> = [
     { path: '/contracts', icon: FileText, label: 'Contracts', badge: '17', subtitle: 'Development contracts' },
-    { path: '/tasks', icon: Terminal, label: 'Tasks', badge: '17', subtitle: 'Active GitHub issues' },
+    { path: '/tasks', icon: Terminal, label: 'Tasks', badge: issueCount ? String(issueCount) : undefined, subtitle: 'Active GitHub issues' },
     { path: '/contributions', icon: Users, label: 'Contributors', badge: '2' },
     { path: '/docs', icon: BookOpen, label: 'Documentation' },
     { path: '/token', icon: DollarSign, label: '$BDNS', badge: 'NEW' },

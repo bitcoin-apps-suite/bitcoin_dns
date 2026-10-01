@@ -73,3 +73,11 @@ match `main` pixel for pixel.
 
 - JSX gating not done (Next.js SSR: `useCompactShell()` differs server vs client, would cause hydration mismatch). Banner/dock hidden by CSS only.
 - TODO(CWI): no login button found.
+
+## bDNS phone app
+
+- `src/mobile/AppShell.tsx` picks desktop chrome or the phone app on the client. Before mount it renders no chrome, so the server HTML has no dock or banner.
+- `src/mobile/MobileApp.tsx` has tabs for Search, My names and Market, and a full-screen name view where you can register, list or unlist, buy, transfer, renew and set a paymail record.
+- `src/mobile/dnsStore.ts` keeps a **local registry in localStorage**. The desktop search and register buttons are stubs, so nothing on mobile is on-chain yet and no money moves.
+- Inside bWallet, sign-in is silent through `window.CWI`. In a normal phone browser, "Sign in" creates a device-local guest id.
+- Tests: `pnpm test` (node:test, `tests/dnsStore.test.mjs`).

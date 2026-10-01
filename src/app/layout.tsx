@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import PocBar from "@/components/PocBar";
-import DevLayout from "@/components/DevLayout";
-import Dock from "@/components/Dock";
-import Footer from "@/components/Footer";
 
 import '../mobile/mobile-bwallet.css';
 import MobileShellInit from '../mobile/MobileShellInit';
+import AppShell from '../mobile/AppShell';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,12 +32,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <MobileShellInit />
-        <PocBar />
-        <DevLayout>
-          {children}
-          <Footer />
-        </DevLayout>
-        <Dock />
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

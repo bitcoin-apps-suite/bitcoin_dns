@@ -1,6 +1,7 @@
 'use client';
+import { useMounted } from '@/lib/utils/useMounted';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
   TrendingUp, 
   TrendingDown, 
@@ -50,18 +51,18 @@ interface URLShare {
   featured?: boolean;
 }
 
+// Mock data timestamp, fixed at module load.
+const MOCK_NOW = Date.now();
+
 const ExchangePage: React.FC = () => {
   const [selectedToken, setSelectedToken] = useState<DomainToken | null>(null);
   const [tradeAmount, setTradeAmount] = useState('');
   const [tradeType, setTradeType] = useState<'buy' | 'sell'>('buy');
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<'rank' | 'volume' | 'price' | 'change'>('rank');
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   // Mock URL shares data
   const userShares: URLShare[] = [
@@ -132,7 +133,7 @@ const ExchangePage: React.FC = () => {
       urlVolume: 125000,
       holders: 1247,
       governanceWeight: 0.15,
-      lastUpdate: Date.now(),
+      lastUpdate: MOCK_NOW,
       featured: true
     },
     {
@@ -148,7 +149,7 @@ const ExchangePage: React.FC = () => {
       urlVolume: 287000,
       holders: 3421,
       governanceWeight: 0.28,
-      lastUpdate: Date.now(),
+      lastUpdate: MOCK_NOW,
       featured: true
     },
     {
@@ -164,7 +165,7 @@ const ExchangePage: React.FC = () => {
       urlVolume: 156000,
       holders: 2187,
       governanceWeight: 0.22,
-      lastUpdate: Date.now()
+      lastUpdate: MOCK_NOW
     },
     {
       rank: 4,
@@ -179,7 +180,7 @@ const ExchangePage: React.FC = () => {
       urlVolume: 89000,
       holders: 892,
       governanceWeight: 0.18,
-      lastUpdate: Date.now()
+      lastUpdate: MOCK_NOW
     },
     {
       rank: 5,
@@ -194,7 +195,7 @@ const ExchangePage: React.FC = () => {
       urlVolume: 198000,
       holders: 1856,
       governanceWeight: 0.25,
-      lastUpdate: Date.now()
+      lastUpdate: MOCK_NOW
     },
     {
       rank: 6,
@@ -209,7 +210,7 @@ const ExchangePage: React.FC = () => {
       urlVolume: 67000,
       holders: 634,
       governanceWeight: 0.12,
-      lastUpdate: Date.now()
+      lastUpdate: MOCK_NOW
     },
     {
       rank: 7,
@@ -224,7 +225,7 @@ const ExchangePage: React.FC = () => {
       urlVolume: 45000,
       holders: 567,
       governanceWeight: 0.10,
-      lastUpdate: Date.now()
+      lastUpdate: MOCK_NOW
     }
   ];
 

@@ -1,7 +1,9 @@
 'use client';
+import { useMounted } from '@/lib/utils/useMounted';
 
 import React, { useState, useEffect } from 'react';
 import { Wallet, Mail, Music, FileText, HardDrive, Calendar, Search, Table, Share2, Briefcase, Store, Wifi, Volume2, Battery, Clock, TrendingUp, Building2, Shield, Video, Code2, Camera, MapPin, MessageCircle, Users, Gamepad2, BookOpen, Globe } from 'lucide-react';
+import Image from 'next/image';
 import './Dock.css';
 
 interface DockApp {
@@ -17,10 +19,9 @@ interface DockApp {
 
 const Dock: React.FC = () => {
   const [currentTime, setCurrentTime] = useState(new Date());
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
 
   useEffect(() => {
-    setMounted(true);
     const timer = setInterval(() => {
       setCurrentTime(new Date());
     }, 1000);
@@ -97,10 +98,10 @@ const Dock: React.FC = () => {
     if (!app.disabled && app.url && !app.current) {
       if (app.url.startsWith('/')) {
         // Internal navigation
-        window.location.href = app.url;
+        window.location.assign(app.url);
       } else {
         // External navigation
-        window.location.href = app.url;
+        window.location.assign(app.url);
       }
     }
   };
@@ -122,7 +123,7 @@ const Dock: React.FC = () => {
             >
               {app.id === 'bapps-store' ? (
                 <div className="dock-app-icon">
-                  <img src="/bapps-icon.jpg" alt="BAPPS" className="dock-app-image" />
+                  <Image src="/bapps-icon.jpg" alt="BAPPS" className="dock-app-image" width={48} height={48} unoptimized />
                 </div>
               ) : (
                 <Icon className="dock-app-icon" style={{ color: getIconColor(app.color, index) }} />
@@ -139,14 +140,14 @@ const Dock: React.FC = () => {
           <button 
             className="status-button" 
             title="Bitcoin Corporation"
-            onClick={() => window.location.href = 'https://bitcoin-corp.vercel.app/'}
+            onClick={() => window.location.assign('https://bitcoin-corp.vercel.app/')}
           >
             <Building2 className="status-icon" style={{ color: '#f7931a' }} />
           </button>
           <button 
             className="status-button" 
             title="Trust"
-            onClick={() => window.location.href = 'https://bitcoin-corp.vercel.app/trust'}
+            onClick={() => window.location.assign('https://bitcoin-corp.vercel.app/trust')}
           >
             <Shield className="status-icon" style={{ color: '#3b82f6' }} />
           </button>
