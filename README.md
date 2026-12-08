@@ -1,8 +1,13 @@
 # Bitcoin DNS 🌐
 
+<a id="amendments"></a>
+> **Amendments**
+>
+> 1. Amendment 1, 8 Dec 2026: The Bitcoin Corporation Ltd pays no dividends, revenue share or profit share to token holders, and our app tokens carry no equity, dividend, revenue or ownership rights. Lines that said otherwise are struck through.
+
 **Decentralized Domain Name System on Bitcoin SV Blockchain**
 
-Bitcoin DNS enables companies to create blockchain-governed versions of their websites through `b.subdomain.com` addresses with tokenized ownership, shareholder voting, and X402 micropayment revenue distribution.
+Bitcoin DNS enables companies to create blockchain-governed versions of their websites through `b.subdomain.com` addresses with tokenized ownership, shareholder voting, ~~and X402 micropayment revenue distribution~~ [[A1]](#amendments).
 
 [![Next.js](https://img.shields.io/badge/Next.js-15.5-black)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)](https://www.typescriptlang.org/)
@@ -35,7 +40,7 @@ Bitcoin DNS revolutionizes domain ownership by creating blockchain-governed alte
 - **`b.company.com`** - Blockchain version of `company.com`
 - **Tokenized Ownership** - Domain shares as NFTs with democratic control
 - **Threshold Governance** - 51% shareholder approval for major decisions
-- **X402 Revenue** - Automatic micropayment distribution to shareholders
+- ~~**X402 Revenue** - Automatic micropayment distribution to shareholders~~ [[A1]](#amendments)
 - **BSV Integration** - Immutable records and smart contract execution
 
 ## 🏗️ Architecture Overview
@@ -70,7 +75,7 @@ Bitcoin DNS revolutionizes domain ownership by creating blockchain-governed alte
 
 ### 3. **X402 Revenue Distribution**
 - Micropayment tracking from DNS queries and subdomain visits
-- Automatic revenue distribution based on shareholder percentages
+- ~~Automatic revenue distribution based on shareholder percentages~~ [[A1]](#amendments)
 - Analytics dashboard with revenue sources and trends
 - Gas-optimized batch payments
 
@@ -116,7 +121,7 @@ bitcoin_dns/
 ### **For Companies:**
 1. **Brand Protection** - Secure blockchain version of company domain
 2. **Community Engagement** - Shareholders participate in content decisions
-3. **Revenue Sharing** - Distribute profits to stakeholders automatically
+3. ~~**Revenue Sharing** - Distribute profits to stakeholders automatically~~ [[A1]](#amendments)
 4. **Governance Innovation** - Democratic control over digital assets
 
 ### **For Investors:**
