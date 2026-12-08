@@ -31,7 +31,7 @@ export default function Taskbar() {
   }
 
   const handleIssueShares = () => {
-    alert('NFT containers (.nft) will store domains, FT tokens will represent dividend-bearing shares of domains within the containers')
+    alert('NFT containers (.nft) will store domains, FT tokens will represent fractions of domains within the containers')
   }
 
   const menus: DropdownMenu[] = [
@@ -54,7 +54,7 @@ export default function Taskbar() {
           'Features:\n' +
           '• Register domains on-chain\n' +
           '• Decentralized DNS resolution\n' +
-          '• Domain tokenization with dividend shares\n' +
+          '• Domain tokenization\n' +
           '• End-to-end encryption\n' +
           '• Multi-signature support\n\n' +
           'License: Open BSV License Version 5\n\n' +
@@ -122,11 +122,10 @@ export default function Taskbar() {
     {
       label: 'NFT',
       items: [
-        { label: 'Issue FT Shares', shortcut: '⌥⌘N', action: handleIssueShares },
+        { label: 'Issue FT Tokens', shortcut: '⌥⌘N', action: handleIssueShares },
         { label: 'Mint Collection', action: () => console.log('Mint collection') },
         { divider: true },
         { label: 'Set Royalties', action: () => console.log('Set royalties') },
-        { label: 'Configure Dividends', action: () => console.log('Configure dividend distribution for FT token holders') },
         { divider: true },
         { label: 'View My NFTs', action: () => window.location.assign('/my-nfts') },
         { label: 'NFT Marketplace', action: () => window.location.assign('/marketplace') }
@@ -212,7 +211,7 @@ export default function Taskbar() {
           '• IPFS: Decentralized content addressing\n\n' +
           'Tokenization:\n' +
           '• Create NFT containers for domain collections\n' +
-          '• Issue FT shares for dividend distribution\n' +
+          '• Issue FT tokens\n' +
           '• Set royalties and trading parameters\n\n' +
           'Support:\n' +
           '• Documentation: /docs\n' +
@@ -226,7 +225,7 @@ export default function Taskbar() {
         { label: 'BSV SDK Docs', href: 'https://docs.bsvblockchain.org', target: '_blank' },
         { label: 'BRC-100 wallets', href: 'https://bwalletx.com', target: '_blank' },
         { divider: true },
-        { label: 'What\'s New', action: () => alert('New Features:\n\n• Domain NFT Containers (.nft)\n• FT Token Shares\n• Dividend Distribution\n• Multi-resolver DNS\n• Enhanced Encryption') },
+        { label: 'What\'s New', action: () => alert('New Features:\n\n• Domain NFT Containers (.nft)\n• FT Tokens\n• Multi-resolver DNS\n• Enhanced Encryption') },
         { divider: true },
         { label: 'Report Issue', href: 'https://github.com/bitcoin-corp/bitcoin_dns/issues', target: '_blank' },
         { label: 'GitHub Repository', href: 'https://github.com/bitcoin-corp/bitcoin_dns', target: '_blank' },

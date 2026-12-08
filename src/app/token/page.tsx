@@ -1,5 +1,7 @@
 'use client'
 
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '../../components/Amendments';
+
 // import { useState } from 'react'
 // import { useSession } from 'next-auth/react'
 // import Taskbar from '@/components/Taskbar'
@@ -17,6 +19,7 @@ export default function TokenPage() {
       <div className="token-page">
         <div className="token-container">
           {/* Hero Section */}
+          <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer, AMENDMENT_TEXT.noTrading, 'menu labels and pop-up text that described dividend-bearing shares and dividend distribution have been rewritten or removed.']} />
           <section className="token-hero">
             <h1><span style={{color: '#ffffff'}}>The</span> Bitcoin DNS <span style={{color: '#ffffff'}}>Token</span></h1>
             <p className="token-tagline">
@@ -68,8 +71,8 @@ export default function TokenPage() {
                   BRC-102 automated market making, and BRC-103 cross-chain bridging
                 </li>
                 <li>
-                  <strong>Automated Revenue Distribution:</strong> BRC-102 AMM automatically distributes 
-                  revenue to token holders based on liquidity provision and governance participation
+                  <del><strong>Automated Revenue Distribution:</strong> BRC-102 AMM automatically distributes 
+                  revenue to token holders based on liquidity provision and governance participation</del> <AmendmentMark n={1} />
                 </li>
                 <li>
                   <strong>Democratic Governance:</strong> BRC-101 enables token-weighted voting on domain 
@@ -98,8 +101,8 @@ export default function TokenPage() {
                   capital raising. $BDNS tokens are rewards for contribution, not investment instruments
                 </li>
                 <li>
-                  <strong>Future Equity:</strong> The Bitcoin Corporation LTD may incorporate and offer 
-                  regulated equity shares separately from the token system
+                  <del><strong>Future Equity:</strong> The Bitcoin Corporation LTD may incorporate and offer 
+                  regulated equity shares separately from the token system</del> <AmendmentMark n={2} />
                 </li>
               </ul>
             </div>
@@ -153,10 +156,10 @@ export default function TokenPage() {
                 <div className="protocol">
                   <h4>BRC-102 Market Making</h4>
                   <ul>
-                    <li>Automated revenue distribution via AMM</li>
+                    <li><del>Automated revenue distribution via AMM</del> <AmendmentMark n={1} /></li>
                     <li>Constant product formula (x*y=k)</li>
                     <li>Liquidity provision rewards</li>
-                    <li>Price discovery for domain shares</li>
+                    <li><del>Price discovery for domain shares</del> <AmendmentMark n={3} /></li>
                   </ul>
                 </div>
                 <div className="protocol">
@@ -259,7 +262,7 @@ export default function TokenPage() {
                     <span className="arrow">→</span>
                   </div>
                   <div className="flow-item">
-                    <span>Dividends to $BDNS holders</span>
+                    <del><span>Dividends to $BDNS holders</span></del> <AmendmentMark n={1} />
                     <span className="arrow">→</span>
                   </div>
                   <div className="flow-item">
@@ -350,9 +353,9 @@ export default function TokenPage() {
             <h2>Legal & Regulatory Notice</h2>
             <div className="legal-content">
               <p>
-                <strong>Revenue Sharing Model:</strong> The $BDNS token is designed to enable revenue 
+                <del><strong>Revenue Sharing Model:</strong> The $BDNS token is designed to enable revenue 
                 sharing with contributors through dividend distributions. Token holders may receive dividends 
-                based on platform revenues from domain registration fees and DNS service revenues.
+                based on platform revenues from domain registration fees and DNS service revenues.</del> <AmendmentMark n={1} />
               </p>
               <p>
                 <strong>KYC & Cap Table Requirements:</strong> All token recipients must complete KYC 
@@ -365,14 +368,14 @@ export default function TokenPage() {
                 Tokens are subject to vesting schedules and cannot be freely transferred until conditions are met.
               </p>
               <p>
-                <strong>Trading & Liquidity:</strong> Vested $BDNS tokens may become tradable on the 
+                <del><strong>Trading & Liquidity:</strong> Vested $BDNS tokens may become tradable on the 
                 Bitcoin DNS platform and associated exchanges after vesting conditions are satisfied. 
-                The company does not guarantee liquidity or price discovery mechanisms.
+                The company does not guarantee liquidity or price discovery mechanisms.</del> <AmendmentMark n={3} />
               </p>
               <p>
-                <strong>$BSHARE Fundraising:</strong> The Bitcoin Corporation LTD intends to issue $BSHARE 
+                <del><strong>$BSHARE Fundraising:</strong> The Bitcoin Corporation LTD intends to issue $BSHARE 
                 tokens as a fundraising mechanism. These tokens will represent participation in the platform&apos;s 
-                success and may be offered through appropriate channels.
+                success and may be offered through appropriate channels.</del> <AmendmentMark n={2} />
               </p>
               <p>
                 By participating in the token ecosystem, you acknowledge that token allocation is discretionary, 
