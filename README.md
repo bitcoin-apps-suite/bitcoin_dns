@@ -4,6 +4,8 @@
 > **Amendments**
 >
 > 1. Amendment 1, 8 Dec 2026: The Bitcoin Corporation Ltd pays no dividends, revenue share or profit share to token holders, and our app tokens carry no equity, dividend, revenue or ownership rights. Lines that said otherwise are struck through.
+> 2. Amendment 2, 8 Dec 2026: Nothing on this page is an offer of shares or an investment. Investment in bCorp is by private placement only.
+> 3. Amendment 3, 8 Dec 2026: Token trading features described here are not offered by bCorp on this site.
 
 **Decentralized Domain Name System on Bitcoin SV Blockchain**
 
@@ -124,11 +126,11 @@ bitcoin_dns/
 3. ~~**Revenue Sharing** - Distribute profits to stakeholders automatically~~ [[A1]](#amendments)
 4. **Governance Innovation** - Democratic control over digital assets
 
-### **For Investors:**
-1. **Domain Ownership** - Buy shares in valuable internet properties
-2. **Revenue Participation** - Earn from domain traffic and services
+### ~~**For Investors:**~~ [[A2]](#amendments)
+1. ~~**Domain Ownership** - Buy shares in valuable internet properties~~ [[A2]](#amendments)
+2. ~~**Revenue Participation** - Earn from domain traffic and services~~ [[A1]](#amendments)
 3. **Voting Rights** - Influence content and strategic decisions
-4. **Liquid Assets** - Trade domain shares on BSV marketplace
+4. ~~**Liquid Assets** - Trade domain shares on BSV marketplace~~ [[A3]](#amendments)
 
 ### **For Developers:**
 1. **Integration Opportunities** - Build on Bitcoin DNS infrastructure
